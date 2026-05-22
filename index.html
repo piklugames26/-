@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তদন্তের শেষ প্রহর - Detective Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ============ PREMIUM HEADER ============ */
+        .premium-header {
+            background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 50%, #1a1f3a 100%);
+            border-bottom: 3px solid #d4af37;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header-subtitle {
+            color: #b0b0b0;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* ============ INTRO PAGE ============ */
+        .intro-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 60px 40px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .intro-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .intro-title {
+            font-size: 28px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .intro-description {
+            color: #b0b0b0;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .name-input-group {
+            margin-bottom: 20px;
+        }
+
+        .name-label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            background-color: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #f0d580 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .main-content {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-content.show {
+            display: block;
+        }
+
+        .detective-greeting {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-left: 4px solid #d4af37;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+
+        .detective-greeting h2 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .detective-greeting p {
+            color: #b0b0b0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ============ NAVIGATION TABS ============ */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .nav-tab {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            color: #d4af37;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tab:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #d4af37 0%, #f0d580 100%);
+            color: #0a0e27;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ============ TAB CONTENT ============ */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ DROPDOWN MENU ============ */
+        .dropdown-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .dropdown-item {
+            background: linear-gradient(135deg, rgba(45, 53, 97, 0.5) 0%, rgba(26, 31, 58, 0.5) 100%);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+            transform: translateX(5px);
+        }
+
+        .dropdown-header {
+            color: #d4af37;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .dropdown-arrow {
+            color: #d4af37;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .dropdown-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-text {
+            color: #b0b0b0;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 8px 0;
+        }
+
+        .dropdown-status {
+            color: #ff6b6b;
+            font-size: 11px;
+            margin-top: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* ============ AUDIO LOG PLAYER ============ */
+        .audio-log {
+            background: linear-gradient(135deg, rgba(45, 53, 97, 0.5) 0%, rgba(26, 31, 58, 0.5) 100%);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .log-header {
+            color: #d4af37;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d4af37 0%, #f0d580 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .typewriter-text {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 6px;
+            color: #51cf66;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            display: none;
+            min-height: 100px;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .typewriter-text.show {
+            display: block;
+        }
+
+        /* ============ DECRYPTION SECTION ============ */
+        .decrypt-section {
+            background: linear-gradient(135deg, rgba(45, 53, 97, 0.5) 0%, rgba(26, 31, 58, 0.5) 100%);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .decrypt-input-group {
+            margin-bottom: 20px;
+        }
+
+        .decrypt-label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .decrypt-input {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 2px solid #d4af37;
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .decrypt-input:focus {
+            outline: none;
+            background-color: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .decrypt-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d4af37 0%, #f0d580 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .decrypt-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .decrypt-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ============ LOADING BAR ============ */
+        .loading-container {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .loading-container.show {
+            display: block;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 8px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 1px solid #d4af37;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37 0%, #f0d580 100%);
+            width: 0%;
+            animation: loadingAnimation 5s ease-in-out forwards;
+        }
+
+        @keyframes loadingAnimation {
+            0% { width: 0%; }
+            90% { width: 90%; }
+            100% { width: 100%; }
+        }
+
+        .loading-text {
+            color: #d4af37;
+            font-size: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .decrypt-output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 2px solid #d4af37;
+            border-radius: 6px;
+            color: #51cf66;
+            display: none;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .decrypt-output.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        .decrypt-error {
+            color: #ff6b6b;
+        }
+
+        /* ============ FORENSIC REPORT LOADING ============ */
+        .forensic-content {
+            display: none;
+        }
+
+        .forensic-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .forensic-loading {
+            margin-bottom: 12px;
+        }
+
+        .forensic-body {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Re-triggerable loading bar for forensic items */
+        .forensic-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37 0%, #f0d580 100%);
+            width: 0%;
+        }
+
+        .forensic-progress.animating {
+            animation: loadingAnimation 2.5s ease-in-out forwards;
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #888;
+            font-size: 12px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 22px;
+            }
+
+            .nav-tabs {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-card {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <div class="premium-header">
+        <div class="header-title">🔍 তদন্তের শেষ প্রহর</div>
+        <div class="header-subtitle">ঢাকা মেট্রোপলিটন পুলিশ - গোপন ফাইল</div>
+    </div>
+
+    <!-- ============ INTRO PAGE ============ -->
+    <div class="intro-page" id="introPage">
+        <div class="intro-card">
+            <div class="intro-icon">🕵️</div>
+            <div class="intro-title">গোয়েন্দা, আপনার নাম কী?</div>
+            <div class="intro-description">
+                আপনি একজন নতুন গোয়েন্দা। গোয়েন্দা রাইয়ান চৌধুরী আপনাকে ঢাকার সবচেয়ে জটিল মার্ডার মিস্ট্রি সমাধানের জন্য নিয়োগ দিয়েছেন। আপনার বুদ্ধি এবং তীক্ষ্ণ নজর দিয়ে খুনির সন্ধান করতে হবে।
+            </div>
+            <div class="name-input-group">
+                <label class="name-label">আপনার নাম লিখুন:</label>
+                <input 
+                    type="text" 
+                    id="detectiveName" 
+                    class="name-input" 
+                    placeholder="নাম এখানে লিখুন..."
+                    onkeypress="if(event.key === 'Enter') startGame()"
+                >
+            </div>
+            <button class="start-btn" onclick="startGame()">তদন্ত শুরু করুন</button>
+        </div>
+    </div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <div class="main-content" id="mainContent">
+        <div class="detective-greeting">
+            <h2 id="greetingTitle">স্বাগতম, গোয়েন্দা!</h2>
+            <p id="greetingText">গোয়েন্দা রাইয়ান চৌধুরী: "আমাদের একটি খুবই জটিল কেস আছে। হোটেল গ্র্যান্ড প্যালেসে একজন সমৃদ্ধ ব্যবসায়ীকে খুন করা হয়েছে। পুলিশ দ্রুত সিদ্ধান্ত নিতে চাইছে, কিন্তু আমার অনুভূতি বলে এখানে কোনো গভীর ষড়যন্ত্র আছে। তুমি তলিয়ে যাও এই রহস্যে এবং খুনির প্রকৃত পরিচয় খুঁজে বের করো।"</p>
+        </div>
+
+        <!-- ============ NAVIGATION TABS ============ -->
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="switchTab('suspects')">🔍 সন্দেহভাজন প্রোফাইল</div>
+            <div class="nav-tab" onclick="switchTab('evidence')">📋 ডিজিটাল আলামত কক্ষ</div>
+            <div class="nav-tab" onclick="switchTab('forensicReports')">🧬 ফরেনসিক রিপোর্ট</div>
+            <div class="nav-tab" onclick="switchTab('audioLogs')">🎙️ ডিবি অডিও লগ</div>
+            <div class="nav-tab" onclick="switchTab('decryption')">🔓 গোপন ফাইল ডিক্রিপশন</div>
+        </div>
+
+        <!-- ============ TAB 1: SUSPECTS ============ -->
+        <div class="tab-content active" id="suspects">
+            <h2 style="color: #d4af37; margin-bottom: 25px;">সন্দেহভাজন প্রোফাইল</h2>
+            <p style="color: #b0b0b0; margin-bottom: 25px; font-size: 14px;">প্রতিটি নামে ক্লিক করে বিস্তারিত তথ্য দেখুন।</p>
+            <div class="dropdown-list">
+                <!-- Suspect 1 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>1. গিয়াস উদ্দিন চৌধুরী</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-status">● [মৃত] হোটেল গ্র্যান্ড প্যালেস, রুম 15 SW</div>
+                        <div class="dropdown-text"><strong>পেশা:</strong> ব্যবসায়ী (নামে) / সোসাইটি বার্গলার চক্রের প্রধান (বাস্তবে)</div>
+                        <div class="dropdown-text"><strong>বয়স:</strong> 55 বছর / <strong>মর্যাদা:</strong> রহমান পরিবারের আইনি অভিভাবক</div>
+                        <div class="dropdown-text"><strong>বিস্তারিত:</strong> রহমান পরিবারের অভিভাবক এবং জুয়াড়ি। ঢাকার বিলাসবহুল বাড়িতে চুরির নেটওয়ার্ক পরিচালনা করত। সাম্প্রতিক বছরগুলোতে ডাঃ তারেক হাসানের সাথে অংশীদারিত্ব চুক্তিবদ্ধ হয়েছিল যাতে পেশেন্টদের গোপন তথ্য সংগ্রহ করা যায়। ফ্রান্সে থাকার সময় থেকেই ডাঃ তারেকের সাথে তার সম্পর্ক রয়েছে।</div>
+                    </div>
+                </div>
+
+                <!-- Suspect 2 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>2. ফারিহা রহমান</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-status">● [আটক] ডিবি পুলিশ কাস্টডি</div>
+                        <div class="dropdown-text"><strong>বয়স:</strong> 22 বছর / <strong>মানসিক অবস্থা:</strong> গভীর ট্রমা এবং সম্মোহন গ্রস্ত</div>
+                        <div class="dropdown-text"><strong>অবস্থান:</strong> জেলহাজতে</div>
+                        <div class="dropdown-text"><strong>বিস্তারিত:</strong> রহমান পরিবারের বড় মেয়ে। তীব্র মানসিক অবসাদে ভুগছিল এবং ডাঃ তারেক হাসানের কাছে চিকিৎসা নিচ্ছিল। হোটেল ঘটনার রাতে যখন পুলিশ তাকে খুঁজে পায়, তিনি রোবটের মতো একই কথা বলছিলেন। তার হাতের পিস্তলের গুলি সিলিংয়ে লেগেছিল, গিয়াসের বুকে নয়। তাকে সম্পূর্ণভাবে সম্মোহিত করা হয়েছিল।</div>
+                    </div>
+                </div>
+
+                <!-- Suspect 3 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>3. লাবণ্য রহমান</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-status">● [সম্ভাব্য শিকার] মানসিক চিকিৎসায় আন্ডারে</div>
+                        <div class="dropdown-text"><strong>বয়স:</strong> 18 বছর / <strong>মর্যাদা:</strong> একমাত্র আইনি উত্তরাধিকারী</div>
+                        <div class="dropdown-text"><strong>অবস্থান:</strong> ডাঃ তারেক হাসানের ক্লিনিকে থেরাপিতে</div>
+                        <div class="dropdown-text"><strong>বিস্তারিত:</strong> রহমান পরিবারের ছোট বোন। ভয়ানক ট্রমা এবং মানসিক সমস্যায় ভুগছেন। আইনি দৃষ্টিভঙ্গি থেকে, তার বোন ফারিহার ফাঁসি বা জেল হলে পুরো পৈত্রিক সম্পত্তি লাবণ্য পাবেন। ডাঃ তারেক তাকে বিয়ে করার জন্য মানসিকভাবে প্রস্তুত করছেন।</div>
+                    </div>
+                </div>
+
+                <!-- Suspect 4 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>4. ডাঃ তারেক হাসান</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-status">● [সন্দেহভাজন] চিফ সাইকিয়াট্রিস্ট</div>
+                        <div class="dropdown-text"><strong>বৈশিষ্ট্য:</strong> অত্যন্ত মার্জিত পোশাক, দামী পার্লারের সুগন্ধি ব্যবহার করেন</div>
+                        <div class="dropdown-text"><strong>বিশেষত্ব:</strong> সম্মোহন বিদ্যা এবং মানসিক চিকিৎসা</div>
+                        <div class="dropdown-text"><strong>বিস্তারিত:</strong> ঢাকার সবচেয়ে বিশ্বস্ত মানসিক ক্লিনিক পরিচালক। রোগীদের গোপন তথ্য চুরি করে গিয়াস উদ্দিনকে বিক্রি করত। ডাঃ তারেক চলচ্চিত্র ও থিয়েটার কর্পোরেশনে নিয়মিত যেত ছদ্মবেশ ধারণের কৌশল শিখতে। তাঁর ফ্রান্সে থাকার সময় গিয়াসের সাথে প্রথম অপরাধের অংশীদারিত্ব ছিল।</div>
+                    </div>
+                </div>
+
+                <!-- Suspect 5 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>5. কালাম শিকদার</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-status">● [সন্দেহভাজন] আন্ডারওয়ার্ল্ড ডন - বর্তমানে পলাতক</div>
+                        <div class="dropdown-text"><strong>পরিচয়:</strong> চুরি করা মালের প্রধান বিক্রেতা ও সংগঠক</div>
+                        <div class="dropdown-text"><strong>অবস্থান:</strong> পলাতক - সদারঘাটের বুড়িগঙ্গা নদীতীরে আস্তানা</div>
+                        <div class="dropdown-text"><strong>বিস্তারিত:</strong> ঢাকার আন্ডারওয়ার্ল্ডে কুখ্যাত ডন। গিয়াস উদ্দিন চৌধুরীর চুরির মাল তার কাছ থেকে কিনত এবং পুনরায় বিক্রয় করত। সিরাজুল ইসলামের রাজমুকুট নিয়ে গিয়াসের সাথে তার মতবিরোধ ছিল। খুনের দিন বিকেলে গিয়াসকে সরাসরি হুমকি দিয়েছিল। ডিবি পুলিশের ইন্সপেক্টর হারুন তাকে পুলিশ রেড সম্পর্কে অগ্রিম সতর্ক করে দিত।</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 2: EVIDENCE ============ -->
+        <div class="tab-content" id="evidence">
+            <h2 style="color: #d4af37; margin-bottom: 25px;">ডিজিটাল আলামত কক্ষ - প্রমাণ ও তথ্য</h2>
+            <p style="color: #b0b0b0; margin-bottom: 25px; font-size: 14px;">প্রতিটি প্রমাণে ক্লিক করে বিস্তারিত বিশ্লেষণ দেখুন।</p>
+            <div class="dropdown-list">
+                <!-- Evidence 1 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>📦 বক্স 1: 30টি প্রাচীন রোমান রৌপ্য মুদ্রা</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-text"><strong>অবস্থান উদ্ধার:</strong> পুরান ঢাকার সদারঘাট রোডে ঘোড়ার গাড়িচালক কেনওয়ার্ড অলিকের মৃতদেহের গলায় পাওয়া গোপন চামড়ার থলি থেকে উদ্ধারকৃত।</div>
+                        <div class="dropdown-text"><strong>গুরুত্ব:</strong> এই প্রাচীন মুদ্রাগুলো সম্ভবত গিয়াস উদ্দিনের সংগৃহীত বিরল ঐতিহ্যবাহী সম্পদ ছিল এবং কালাম শিকদার কর্তৃক হাতিয়ে নেওয়ার প্রচেষ্টার প্রমাণ বহন করে।</div>
+                    </div>
+                </div>
+
+                <!-- Evidence 2 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>🔫 বক্স 2: ডেরিঞ্জার পিস্তল ও ব্যালেস্টিক বিশ্লেষণ</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-text"><strong>উৎস:</strong> হোটেল গ্র্যান্ড প্যালেসের রুম 15 SW থেকে উদ্ধারকৃত, ফারিহা রহমানের হাতে ছিল।</div>
+                        <div class="dropdown-text"><strong>ব্যালেস্টিক বিশ্লেষণ:</strong> এই পিস্তল থেকে ছোড়া গুলি সিলিংয়ে লেগেছিল, গিয়াস উদ্দিনের বুকে নয়। গিয়াসকে যে বুলেট হত্যা করেছে সেটি ভিন্ন উৎস থেকে এসেছে - একটি সাইলেন্সরযুক্ত ছোট ক্যালিবারের রিভলভার থেকে।</div>
+                    </div>
+                </div>
+
+                <!-- Evidence 3 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>🧪 বক্স 3: রাসায়নিক বিশ্লেষণ - ক্লোরাল হাইড্রেট</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-text"><strong>আবিষ্কার:</strong> গিয়াস উদ্দিনের রক্ত পরীক্ষায় 'ক্লোরাল হাইড্রেট' নামের কড়া চেতনানাশক ও সম্মোহনের ওষুধের অবশিষ্টাংশ পাওয়া গেছে।</div>
+                        <div class="dropdown-text"><strong>গুরুত্ব:</strong> এটি প্রমাণ করে যে খুনের আগেই গিয়াস চেতনা হারিয়ে ফেলেছিল। তার লাশে প্রতিরক্ষার কোনো দাগ ছিল না। মেডিকেল পরীক্ষক নিশ্চিত করেছেন যে গিয়াস পুরোপুরি অচেতন অবস্থায় গুলিবিদ্ধ হয়েছিল।</div>
+                    </div>
+                </div>
+
+                <!-- Evidence 4 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>📄 বক্স 4: রহমান পরিবারের উইল ও আইনি নথি</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-text"><strong>গুরুত্বপূর্ণ শর্ত:</strong> যদি ফারিহা রহমান অপ্রাকৃতিক মৃত্যু হয় বা রাষ্ট্রীয় দণ্ডে দণ্ডিত হয়, তবে তার সমস্ত পৈত্রিক সম্পত্তি একমাত্র তার ছোট বোন লাবণ্য রহমানের নামে চলে যাবে।</div>
+                        <div class="dropdown-text"><strong>পটভূমি:</strong> বর্তমানে লাবণ্য মানসিকভাবে দুর্বল এবং ডাঃ তারেক হাসানের সম্পূর্ণ নিয়ন্ত্রণে রয়েছে। এটি একটি নিখুঁত প্রেরণা পয়েন্ট।</div>
+                    </div>
+                </div>
+
+                <!-- Evidence 5 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>🎬 বক্স 5: থিয়েটার কর্পোরেশনের রেকর্ড</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-text"><strong>পর্যবেক্ষণ:</strong> ডাঃ তারেক হাসান নিয়মিত চলচ্চিত্র ও থিয়েটার কর্পোরেশনে আসতেন এবং অভিনেতাদের সাথে আলোচনা করতেন।</div>
+                        <div class="dropdown-text"><strong>বিষয়:</strong> তিনি বিশেষভাবে শিখছিলেন: কণ্ঠস্বর ও হাঁটার পদ্ধতি নকল করার কৌশল, মঞ্চের আলো-ছায়া ব্যবহার করে দেহের আকৃতি পরিবর্তন করা।</div>
+                    </div>
+                </div>
+
+                <!-- Evidence 6 -->
+                <div class="dropdown-item" onclick="toggleDropdown(this)">
+                    <div class="dropdown-header">
+                        <span>📝 বক্স 6: ব্যক্তিগত চিঠিপত্র এবং ডায়েরি</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="dropdown-text"><strong>গিয়াসের ডায়েরি থেকে:</strong> "তারেককে আজ রাতেই রাজমুকুটটা দিতে হবে, নয়তো সে সব ফাঁস করে দেবে। কালাম শিকদারও পেছনে লেগেছে।"</div>
+                        <div class="dropdown-text"><strong>ডাঃ তারেকের চিঠি:</strong> "ফারিহা, তোমার ভেতরের সমস্ত সিদ্ধান্ত আমার ওপর ছেড়ে দাও। আমি যা বলব, সেটাই তোমার জীবনের একমাত্র সত্য।"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 3: FORENSIC REPORTS ============ -->
+        <div class="tab-content" id="forensicReports">
+            <h2 style="color: #d4af37; margin-bottom: 10px;">🧬 ফরেনসিক রিপোর্ট - গোপন নথি</h2>
+            <p style="color: #b0b0b0; margin-bottom: 25px; font-size: 14px;">প্রতিটি রিপোর্টে ক্লিক করুন। সিস্টেম ফাইল ডিক্রিপ্ট করে সম্পূর্ণ বিবরণ দেখাবে।</p>
+            <div class="dropdown-list">
+
+                <!-- Autopsy Report -->
+                <div class="dropdown-item forensic-item" onclick="toggleForensic(this, 'autopsyContent')">
+                    <div class="dropdown-header">
+                        <span>🔬 ময়নাতদন্ত রিপোর্ট (Autopsy Report) — নথি নং: সিআইডি-মর্গ-03/2026</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content forensic-content" id="autopsyContent">
+                        <div class="forensic-loading" id="autopsyLoading" style="display:none;">
+                            <div class="loading-bar" style="margin-bottom:8px;">
+                                <div class="loading-progress forensic-progress"></div>
+                            </div>
+                            <div class="loading-text">[SYSTEM] DECRYPTING CLASSIFIED FORENSIC FILE...</div>
+                        </div>
+                        <div class="forensic-body" id="autopsyBody" style="display:none;">
+                            <div class="dropdown-text"><strong style="color:#d4af37;">[নথি নং: সিআইডি-মর্গ-03/2026]</strong></div>
+                            <div class="dropdown-text"><strong>ভিকটিমের নাম:</strong> গিয়াস উদ্দিন চৌধুরী</div>
+                            <div class="dropdown-text"><strong>ময়নাতদন্তকারী কর্মকর্তা:</strong> ডাঃ অনিমেষ রায় (চিফ মেডিকেল এক্সামিনার)</div>
+                            <div class="dropdown-text"><strong>তারিখ:</strong> 03 জুলাই, 2026</div>
+                            <div class="dropdown-text" style="border-top:1px solid rgba(212,175,55,0.3); padding-top:10px; margin-top:10px;"><strong style="color:#d4af37;">বাহ্যিক ও অভ্যন্তরীণ পর্যবেক্ষণ:</strong></div>
+                            <div class="dropdown-text">ভিকটিমের বুকের বাম পাশে, ঠিক হৃদপিণ্ড বরাবর একটি নিখুঁত বুলেটের ক্ষত (Entry Wound) পাওয়া গেছে। ক্ষতস্থানের চারপাশে কালো পোড়া দাগ (Burn marks/Soot) বিদ্যমান, যা প্রমাণ করে ঘাতক অত্যন্ত কাছ থেকে (Point-blank range) গুলি করেছে।</div>
+                            <div class="dropdown-text">ভিকটিমের শরীরে কোনো ধস্তাধস্তি বা আত্মরক্ষার দাগ (Defense Wounds) পাওয়া যায়নি। মৃত্যুর সময় ভিকটিম সম্পূর্ণ স্থির বা অচেতন অবস্থায় ছিলেন।</div>
+                            <div class="dropdown-text" style="border-top:1px solid rgba(212,175,55,0.3); padding-top:10px; margin-top:10px;"><strong style="color:#d4af37;">টক্সিকোলজি (বিষাক্ততা) রিপোর্ট:</strong></div>
+                            <div class="dropdown-text">ভিকটিমের রক্ত ও পাকস্থলীর নমুনা পরীক্ষা করে 'ক্লোরাল হাইড্রেট' (Chloral Hydrate)-এর মারাত্মক উপস্থিতি পাওয়া গেছে। এটি একটি অত্যন্ত কড়া মানের চেতনানাশক ওষুধ।</div>
+                            <div class="dropdown-text" style="border-top:1px solid rgba(212,175,55,0.3); padding-top:10px; margin-top:10px;"><strong style="color:#d4af37;">চূড়ান্ত সিদ্ধান্ত:</strong></div>
+                            <div class="dropdown-text">মৃত্যুর আনুমানিক সময় 02 জুলাই রাত 12:00 থেকে 12:15 মিনিট। গুলি করার আগেই ভিকটিমকে কোনো শক্তিশালী ওষুধ বা বাহ্যিক প্রভাবের মাধ্যমে সম্পূর্ণ অবশ/অচেতন করে ফেলা হয়েছিল। হৃদপিণ্ড ছিন্নভিন্ন হয়ে অতিরিক্ত অভ্যন্তরীণ রক্তক্ষরণে তাৎক্ষণিক মৃত্যু ঘটে।</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ballistics Report -->
+                <div class="dropdown-item forensic-item" onclick="toggleForensic(this, 'ballisticsContent')">
+                    <div class="dropdown-header">
+                        <span>🔫 ব্যালিস্টিক রিপোর্ট (Ballistics Report) — নথি নং: ব্যালিস্টিক-ল্যাব-99/বি</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content forensic-content" id="ballisticsContent">
+                        <div class="forensic-loading" id="ballisticsLoading" style="display:none;">
+                            <div class="loading-bar" style="margin-bottom:8px;">
+                                <div class="loading-progress forensic-progress"></div>
+                            </div>
+                            <div class="loading-text">[SYSTEM] DECRYPTING BALLISTICS ANALYSIS FILE...</div>
+                        </div>
+                        <div class="forensic-body" id="ballisticsBody" style="display:none;">
+                            <div class="dropdown-text"><strong style="color:#d4af37;">[নথি নং: ব্যালিস্টিক-ল্যাব-99/বি]</strong></div>
+                            <div class="dropdown-text"><strong>তদন্তকারী কর্মকর্তা:</strong> মুরশেদ হাসান (প্রধান ব্যালিস্টিক এক্সপার্ট, সিআইডি)</div>
+                            <div class="dropdown-text"><strong>আলামত নম্বর 1:</strong> ঘটনাস্থল (রুম 15 SW) থেকে উদ্ধারকৃত ফারিহা রহমানের 'ডেরিঞ্জার' পিস্তল ও খোলস।</div>
+                            <div class="dropdown-text"><strong>আলামত নম্বর 2:</strong> ভিকটিম গিয়াস উদ্দিন চৌধুরীর শরীর থেকে বের করা মূল বুলেট।</div>
+                            <div class="dropdown-text" style="border-top:1px solid rgba(212,175,55,0.3); padding-top:10px; margin-top:10px;"><strong style="color:#d4af37;">ল্যাব পরীক্ষা ও পরীক্ষা নিরীক্ষা:</strong></div>
+                            <div class="dropdown-text"><strong>আলামত 1 পরীক্ষা:</strong> ফারিহা রহমানের ডেরিঞ্জার পিস্তলটি থেকে সম্প্রতি ফায়ার করা হয়েছে। তবে হোটেলের রুমের সিলিং (ছাদ) থেকে যে বুলেটের খোলস এবং ক্ষত পাওয়া গেছে, সেটি এই ডেরিঞ্জার পিস্তলের সাথে 100% মিলে যায়। অর্থাৎ, ফারিহার পিস্তলের গুলিটি গিয়াস উদ্দিনের গায়ে লাগেনি, সেটি লেগেছে হোটেলের ছাদে।</div>
+                            <div class="dropdown-text"><strong>আলামত 2 পরীক্ষা:</strong> ভিকটিম গিয়াস উদ্দিনের বুক থেকে যে বুলেটটি উদ্ধার করা হয়েছে, সেটি একটি ক্ষুদ্র ক্যালিবারের (.22 ক্যালিবার) বুলেট। এই বুলেটটি কোনো ডেরিঞ্জার পিস্তলের নয়, বরং এটি একটি সাইলেন্সরযুক্ত বিশেষ রিভলভার থেকে ছিটকে এসেছে।</div>
+                            <div class="dropdown-text" style="border-top:1px solid rgba(212,175,55,0.3); padding-top:10px; margin-top:10px;"><strong style="color:#d4af37;">চূড়ান্ত সিদ্ধান্ত:</strong></div>
+                            <div class="dropdown-text">ঘটনাস্থলে একাধিক অস্ত্র ব্যবহার করা হয়েছিল। ফারিহা রহমান যখন গুলি চালান, তখন তার লক্ষ্যভ্রষ্ট হয়ে গুলিটি সিলিংয়ে আঘাত করে। ফারিহার গুলির ঠিক পরপরই বা তার আগেই, অন্য কোনো ছদ্মবেশী তৃতীয় পক্ষ সাইলেন্সরযুক্ত রিভলভার ব্যবহার করে গিয়াস উদ্দিনকে সরাসরি বুকে গুলি করে হত্যা করে।</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============ TAB 4: AUDIO LOGS ============ -->
+        <div class="tab-content" id="audioLogs">
+            <h2 style="color: #d4af37; margin-bottom: 25px;">ডিবি অডিও লগ - গোপন রেকর্ডিং</h2>
+            <p style="color: #b0b0b0; margin-bottom: 25px; font-size: 14px;">প্লে বাটন চাপুন এবং ডিবির রেকর্ড করা জবানবন্দী শুনুন।</p>
+            
+            <!-- Log 1 -->
+            <div class="audio-log">
+                <div class="log-header">🎙️ [রেকর্ডিং নম্বর: 01 - নাইট গার্ড জবানবন্দী]</div>
+                <button class="play-btn" onclick="playLog(this, 'log1')">▶ PLAY LOG</button>
+                <div class="typewriter-text" id="log1"></div>
+            </div>
+
+            <!-- Log 2 -->
+            <div class="audio-log">
+                <div class="log-header">🎙️ [রেকর্ডিং নম্বর: 02 - ফরেনসিক এক্সপার্ট রিপোর্ট]</div>
+                <button class="play-btn" onclick="playLog(this, 'log2')">▶ PLAY LOG</button>
+                <div class="typewriter-text" id="log2"></div>
+            </div>
+
+            <!-- Log 3 -->
+            <div class="audio-log">
+                <div class="log-header">🎙️ [রেকর্ডিং নম্বর: 03 - চিকিৎসা পরীক্ষক বিবৃতি]</div>
+                <button class="play-btn" onclick="playLog(this, 'log3')">▶ PLAY LOG</button>
+                <div class="typewriter-text" id="log3"></div>
+            </div>
+
+            <!-- Log 4 -->
+            <div class="audio-log">
+                <div class="log-header">🎙️ [রেকর্ডিং নম্বর: 04 - হাসপাতাল স্টাফ সাক্ষ্য]</div>
+                <button class="play-btn" onclick="playLog(this, 'log4')">▶ PLAY LOG</button>
+                <div class="typewriter-text" id="log4"></div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 5: DECRYPTION ============ -->
+        <div class="tab-content" id="decryption">
+            <h2 style="color: #d4af37; margin-bottom: 25px;">গোপন ফাইল ডিক্রিপশন টার্মিনাল</h2>
+            <p style="color: #b0b0b0; margin-bottom: 25px; font-size: 14px;">আপনার বুকলেটের ডাইরেক্টরি থেকে লিড কোড খুঁজুন এবং প্রবেশ করুন। স্পেস বা বড়-ছোট অক্ষর গুরুত্বপূর্ণ নয়।</p>
+            
+            <div class="decrypt-section">
+                <div class="decrypt-input-group">
+                    <label class="decrypt-label">⚙️ লিড কোড প্রবেশ করুন:</label>
+                    <input 
+                        type="text" 
+                        id="decryptInput" 
+                        class="decrypt-input" 
+                        placeholder="যেমন: 15SW"
+                        onkeypress="if(event.key === 'Enter') decryptLead()"
+                    >
+                    <button class="decrypt-btn" id="decryptBtn" onclick="decryptLead()">🔓 ডিক্রিপ্ট করুন</button>
+                </div>
+
+                <div class="loading-container" id="loadingContainer">
+                    <div class="loading-bar">
+                        <div class="loading-progress"></div>
+                    </div>
+                    <div class="loading-text">[SYSTEM] DECRYPTING INTERCEPTED FILES...</div>
+                </div>
+                
+                <div class="decrypt-output" id="decryptOutput"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <p>🔒 ঢাকা মেট্রোপলিটন পুলিশ - গোপন নথি | শুধুমাত্র অনুমোদিত কর্মীদের জন্য</p>
+        <p style="margin-top: 10px; color: #666;">তদন্তের শেষ প্রহর ©2026 | সমস্ত অধিকার সংরক্ষিত</p>
+    </div>
+
+    <script>
+        let detectiveName = '';
+        let usedLeads = 0;
+
+        // ============ AUDIO LOG DATA ============
+        const audioLogs = {
+            log1: 'ভয়েস লগ আনলকড... 2 জুলাই রাত 12:35। গ্র্যান্ড প্যালেস হোটেলের নাইট গার্ড আহমেদ আলীর বিবৃতি: "খুনের ঠিক আধঘণ্টা আগে একটি তরুণী খুবই ধীর এবং অস্বাভাবিক পায়ে রুম 15 SW-এ প্রবেশ করেছিল। তাকে দেখে মনে হচ্ছিল সে যেন চোখ খুলে ঘুমে হাঁটছে। তার চোখ খোলা ছিল কিন্তু জীবন্ত ছিল না। সে যেন কোনো স্বপ্নের মধ্যে ছিল।"',
+            
+            log2: 'ভয়েস লগ আনলকড... 3 জুলাই সকাল 09:20। ফরেনসিক এক্সপার্ট মুরশেদ হাসানের রিপোর্ট: "ব্যালেস্টিক পরীক্ষা নিঃসন্দেহে প্রমাণ করে গিয়াস উদ্দিনের বুকে লাগা বুলেট ফারিহা রহমানের ডেরিঞ্জার পিস্তল থেকে আসেনি। গিয়াসকে একটি ভিন্ন, অত্যন্ত উন্নত সাইলেন্সরযুক্ত রিভলভার দিয়ে গুলি করা হয়েছে। এটি একটি পেশাদার হত্যা।"',
+            
+            log3: 'ভয়েস লগ আনলকড... 3 জুলাই সকাল 10:15। চিফ মেডিকেল এক্সামিনার ডাঃ অনিমেষ রায়ের সাক্ষ্য: "গিয়াস উদ্দিনের শরীরে ক্লোরাল হাইড্রেটের অবশিষ্টাংশ পাওয়া গেছে, একটি শক্তিশালী চেতনানাশক ও সম্মোহন ঔষধ। তার লাশে কোনো প্রতিরক্ষার দাগ নেই। তিনি সম্পূর্ণভাবে অচেতন ছিলেন যখন গুলি করা হয়েছিল।"',
+            
+            log4: 'ভয়েস লগ আনলকড... 2 জুলাই রাত 11:45। জেনারেল হাসপাতালের নার্স সালমা খাতুনের বিবৃতি: "ডাঃ তারেক হাসান জরুরি ভিত্তিতে উচ্চ মাত্রার ক্লোরাল হাইড্রেট এবং সিডেটিভ নিয়ে গেছেন। তিনি অত্যন্ত তাড়াহুড়ো করছিলেন এবং উত্তেজিত দেখাচ্ছিলেন। তিনি কোনো ডকুমেন্টেশন করতে দিলেন না।"'
+        };
+
+        // ============ DECRYPTION DATABASE ============
+        const decryptionDatabase = {
+            '12WC': 'গিয়াস উদ্দিনের ব্যক্তিগত বাসস্থান থেকে একটি ছেঁড়া কাগজের টুকরো পাওয়া গেছে যাতে লেখা: "সিরাজুলের বাড়ি, লকার কোড- 9412"। এটি স্পষ্ট করে যে গিয়াস সোসাইটি বার্গলার চক্রের প্রধান ছিল এবং অভিজাত পরিবারগুলোর বাসস্থানে চুরি করছিল।',
+            
+            '13WC': 'আইনজীবী হিমেল দেওয়ান তার চেম্বারে স্পষ্টভাবে বলেছেন যে ফারিহা রহমান মানসিক অবসাদে ভুগছিল এবং ডাঃ তারেক হাসানের ক্লিনিকে চিকিৎসা নিচ্ছিল। তবে তার মতে, ফারিহা অত্যন্ত শান্ত মেয়ে এবং ঠান্ডা মাথায় খুন করতে পারে না।',
+            
+            '13SW': 'ডিবি পুলিশের হেডকোয়ার্টারে ইন্সপেক্টর আশরাফ জানিয়েছেন যে ইন্সপেক্টর হারুনের বিরুদ্ধে কালাম শিকদারের কাছ থেকে নিয়মিত ঘুষ নেওয়ার অভ্যন্তরীণ তদন্ত চলছে। এটি পুলিশের ভেতরে দুর্নীতির শক্তিশালী প্রমাণ।',
+            
+            '14WC': 'রহমান পরিবারের উইলের শর্ত অত্যন্ত গুরুত্বপূর্ণ: যদি ফারিহা ফাঁসি বা যাবজ্জীবন কারাদণ্ড হয়, তবে তার সমস্ত সম্পত্তি লাবণ্য পাবে। এটি ডাঃ তারেকের জন্য একটি নিখুঁত প্রেরণা - লাবণ্যকে বিয়ে করে সমস্ত অর্থ হাতিয়ে নেওয়া।',
+            
+            '15SW': 'হোটেল গ্র্যান্ড প্যালেসের রুম 15 SW থেকে মূল্যবান তথ্য উদ্ধার হয়েছে। গিয়াসের ডায়েরিতে লেখা: "তারেককে আজ রাতেই রাজমুকুটটা দিতে হবে, নয়তো সে সব ফাঁস করে দেবে।" সিলিংয়ে একটি বুলেটের দাগ এবং নাইট গার্ডের সাক্ষ্য অত্যন্ত গুরুত্বপূর্ণ।',
+            
+            '18WC': 'চলচ্চিত্র ও থিয়েটার কর্পোরেশনের ম্যানেজার জানিয়েছেন যে ডাঃ তারেক হাসান নিয়মিত সেখানে আসতেন। তিনি অভিনেতাদের সাথে ছদ্মবেশ ধারণের কৌশল, কণ্ঠস্বর এবং হাঁটার পদ্ধতি নকল করার বিষয়ে আলোচনা করতেন।',
+            
+            '19SW': 'ডাঃ তারেক হাসানের মানসিক ক্লিনিকে ফারিহা গভীর সম্মোহনের অধীন ছিল। ডাঃ তারেক স্বীকার করেছেন যে তিনি ফারিহাকে শক্তিশালী সেডেটিভ এবং ঘুমের ওষুধ দিচ্ছিলেন। লাবণ্য ডাঃ তারেকের প্রতিটি কথায় সম্পূর্ণ অন্ধভাবে বিশ্বাস করে।',
+            
+            '21SE': 'গিয়াসের বাণিজ্যিক ক্লাবে খুনের দিন বিকেলে একটি তুমুল বাকযুদ্ধ হয়েছিল। ক্লাবের ওয়েটার এমন একজন ব্যক্তির বর্ণনা দিয়েছেন যার সমস্ত বৈশিষ্ট্য কালাম শিকদারের সাথে মিলে যায়। সেই ব্যক্তি হীরার রাজমুকুট নিয়ে গিয়াসকে হুমকি দিচ্ছিল।',
+            
+            '22SW': 'ফরেনসিক ল্যাবের সবচেয়ে গুরুত্বপূর্ণ আবিষ্কার: গিয়াসের শরীরে লাগা বুলেট ফারিহার ডেরিঞ্জার থেকে আসেনি। এটি একটি সাইলেন্সরযুক্ত ছোট ক্যালিবারের রিভলভার থেকে এসেছে। গিয়াসের রক্তে শক্তিশালী চেতনানাশক ক্লোরাল হাইড্রেটের অবশিষ্টাংশ রয়েছে।',
+            
+            '25WC': 'ব্যবসায়ী সিরাজুল ইসলাম জানিয়েছেন যে তার পারিবারিক রাজমুকুট চুরি হয়েছে। বিপর্যয়ের বিষয় হলো, ডাঃ তারেক হাসান তার পরিবারের মানসিক চিকিৎসার জন্য প্রায়ই বাড়িতে আসতেন। ডাঃ তারেক লকারের পাসওয়ার্ড জানতেন।',
+            
+            '30EC': 'দৈনিক ঢাকা দর্পণের ক্রাইম রিপোর্টার এনামুল একটি অত্যন্ত গুরুত্বপূর্ণ প্যাটার্ন খুঁজে পেয়েছেন। ঢাকার সমস্ত সোসাইটি চুরিতে আক্রান্ত পরিবারগুলোর সদস্যরা ডাঃ তারেক হাসানের ক্লিনিকে চিকিৎসা নিচ্ছিলেন। রোগীরা সম্মোহনের ঘোরে তাদের বাড়ির লকারের কোড ডাক্তারের কাছে ফাঁস করে দিচ্ছিলেন।',
+            
+            '32NW': 'লন্ডন ক্যারেজ ডিপোর ফোরম্যান জানিয়েছেন যে খুনের রাতে একজন জাঁকজমকপূর্ণ পোশাক পরিহিত ব্যক্তি চালক কেনওয়ার্ড অলিককে ভাড়া করেছিলেন। সেই ব্যক্তির জুতো থেকে একটি অদ্ভুত, বিলাসবহুল সুগন্ধি আসছিল যা সাধারণত দামী পার্লারে ব্যবহৃত হয়।',
+            
+            '36EC': 'ঢাকা জজ কোর্টের আইনজীবী জহিরুল হক স্পষ্ট করেছেন যে ফারিহার দণ্ডের পর লাবণ্য সমস্ত সম্পত্তির মালিক হবে। লাবণ্য মানসিকভাবে এতটাই দুর্বল যে তার আইনি অভিভাবক খুব সহজেই সেই সম্পত্তি নিয়ন্ত্রণ করতে পারবে। গুঞ্জন আছে যে ডাঃ তারেক ইতিমধ্যে লাবণ্যকে বিয়ের জন্য প্রস্তুত করছেন।',
+            
+            '38EC': 'চিফ মেডিকেল এক্সামিনার ডাঃ অনিমেষ রায় জানিয়েছেন যে গিয়াসের মৃত্যু ঘটেছে রাত 12টা থেকে 12টা 15 মিনিটের মধ্যে। সবচেয়ে গুরুত্বপূর্ণ: লাশে কোনো প্রতিরক্ষার দাগ নেই। গিয়াস সম্পূর্ণভাবে অবশ অবস্থায় ছিল যখন গুলি করা হয়েছিল।',
+            
+            '40EC': 'জেনারেল হাসপাতালের নার্স জানিয়েছেন যে ঘটনার রাতে ডাঃ তারেক হাসান জরুরি ভিত্তিতে উচ্চ মাত্রার ক্লোরাল হাইড্রেট এবং সিডেটিভ নিয়ে গেছেন। এই ওষুধগুলো তার ক্লিনিকের স্টক খাতায় নথিবদ্ধ করা হয়নি। তিনি অত্যন্ত তাড়াহুড়ো করছিলেন।',
+            
+            '44WC': 'ক্যাভানিয়া সার্কাসের ম্যানেজার জানিয়েছেন যে ট্রাপিজ খেলোয়াড় ক্লজ ওয়ালিন্ডেনের মৃত্যু দুর্ঘটনা নয়। হাত শুকানোর রজনের বাক্সে কেউ সাবানের গুঁড়ো মিশিয়ে রেখেছিল। প্রতিদ্বন্দ্বী খেলোয়াড় আলব্রেখট হুবকে সেদিন বিকেলে সেই বাক্সের কাছে ঘোরাঘুরি করতে দেখা গেছিল।',
+            
+            '52EC': 'রাভেন অ্যান্ড র‍্যাট ক্যাফের মালিক পল্টু মিয়া গুরুত্বপূর্ণ তথ্য প্রকাশ করেছেন। গিয়াস উদ্দিন নিজে কোনো বড় ব্যবসায়ী ছিলেন না। তিনি ছিলেন সোসাইটি বার্গলার চক্রের প্রধান। সাম্প্রতিক সময়ে গিয়াস একজন ডাক্তারের সাথে হাত মিলিয়েছিলেন যিনি রোগীদের গোপন তথ্য চুরি করে দিচ্ছিলেন। রাজমুকুট নিয়ে গিয়াস এবং ডাক্তারের মধ্যে বিবাদ চলছিল।',
+            
+            '55SW': 'রহমান পরিবারের বাড়ি থেকে ডাঃ তারেক হাসানের লেখা অত্যন্ত ব্যক্তিগত চিঠি উদ্ধার হয়েছে। চিঠিগুলো সাধারণ চিকিৎসকের নয়, বরং সম্পূর্ণভাবে মনস্তাত্ত্বিক নিয়ন্ত্রণের জন্য লেখা। একটি চিঠিতে লেখা: "ফারিহা, তোমার ভেতরের সমস্ত সিদ্ধান্ত আমার ওপর ছেড়ে দাও।"',
+            
+            '60WC': 'রমনা থানার রেকর্ড রুমে গিয়াসের পুরোনো অপরাধের ফাইল পাওয়া যায়। প্রায় 10 বছর আগে গিয়াস ফ্রান্সে থাকাকালীন একটি জালিয়াতির মামলায় জড়িত ছিল। সেখানে সে এক চিকিৎসকের সাথে পরিচিত হয়েছিল যিনি তাকে রাসায়নিকের অবৈধ ব্যবহারে সাহায্য করতেন। সেই চিকিৎসকের নাম ছিল ডাঃ তারেক হাসান। তাদের সম্পর্ক বহু পুরোনো।',
+            
+            '68EC': 'গৌড় অ্যান্ড সন্স ফার্মেসী থেকে জানা যায় যে ডাঃ তারেক হাসান নিয়মিত প্রেসক্রিপশন ছাড়াই ক্লোরাল হাইড্রেট কিনতেন। কামাল শিকদারের গুদামে পাওয়া যায় যে গিয়াস সেই রাজমুকুট আন্ডারওয়ার্ল্ডের কালাম শিকদারের কাছে না বেচে সরাসরি ডাক্তারকে দিতে চেয়েছিল।'
+        };
+
+        // ============ FORENSIC REPORT TOGGLE WITH LOADING ============
+        function toggleForensic(element, contentId) {
+            const content = document.getElementById(contentId);
+            const arrow = element.querySelector('.dropdown-arrow');
+            const isOpen = content.classList.contains('show');
+
+            if (isOpen) {
+                content.classList.remove('show');
+                arrow.classList.remove('open');
+                return;
+            }
+
+            content.classList.add('show');
+            arrow.classList.add('open');
+
+            const loadingId = contentId.replace('Content', 'Loading');
+            const bodyId = contentId.replace('Content', 'Body');
+            const loadingEl = document.getElementById(loadingId);
+            const bodyEl = document.getElementById(bodyId);
+
+            // Only run loading if body not yet shown
+            if (bodyEl.style.display === 'none' || bodyEl.style.display === '') {
+                loadingEl.style.display = 'block';
+                bodyEl.style.display = 'none';
+
+                // Reset & start progress bar animation
+                const bar = loadingEl.querySelector('.forensic-progress');
+                bar.classList.remove('animating');
+                void bar.offsetWidth; // reflow to reset
+                bar.classList.add('animating');
+
+                setTimeout(() => {
+                    loadingEl.style.display = 'none';
+                    bodyEl.style.display = 'block';
+                }, 2500);
+            }
+        }
+
+        // ============ START GAME ============
+        function startGame() {
+            const nameInput = document.getElementById('detectiveName').value.trim();
+            if (nameInput === '') {
+                alert('আপনার নাম লিখুন!');
+                return;
+            }
+            detectiveName = nameInput;
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('mainContent').classList.add('show');
+            document.getElementById('greetingTitle').textContent = `স্বাগতম, গোয়েন্দা ${detectiveName}!`;
+        }
+
+        // ============ TAB SWITCHING ============
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(tab => tab.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============ DROPDOWN TOGGLE ============
+        function toggleDropdown(element) {
+            const content = element.querySelector('.dropdown-content');
+            const arrow = element.querySelector('.dropdown-arrow');
+            
+            if (content) {
+                content.classList.toggle('show');
+                arrow.classList.toggle('open');
+            }
+        }
+
+        // ============ AUDIO LOG TYPEWRITER ============
+        function typeWriter(element, text, speed = 30) {
+            let i = 0;
+            element.innerHTML = '';
+            element.classList.add('show');
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        function playLog(button, logId) {
+            const element = document.getElementById(logId);
+            const text = audioLogs[logId];
+            button.disabled = true;
+            button.textContent = '⏸ PLAYING...';
+            typeWriter(element, text, 25);
+            setTimeout(() => {
+                button.disabled = false;
+                button.textContent = '▶ PLAY LOG';
+            }, text.length * 30 + 500);
+        }
+
+        // ============ DECRYPTION WITH LOADING ============
+        function decryptLead() {
+            const input = document.getElementById('decryptInput').value.trim().toUpperCase().replace(/\s/g, '');
+            const output = document.getElementById('decryptOutput');
+            const loadingContainer = document.getElementById('loadingContainer');
+            const decryptBtn = document.getElementById('decryptBtn');
+
+            if (!input) {
+                alert('লিড কোড প্রবেশ করুন!');
+                return;
+            }
+
+            // Show loading
+            loadingContainer.classList.add('show');
+            output.classList.remove('show');
+            decryptBtn.disabled = true;
+
+            setTimeout(() => {
+                if (input in decryptionDatabase) {
+                    usedLeads++;
+                    output.innerHTML = `<strong>[ডিক্রিপ্ট সফল - লিড কোড: ${input}]</strong><br/><br/>${decryptionDatabase[input]}`;
+                    output.classList.add('show');
+                } else {
+                    output.innerHTML = '<strong style="color: #ff6b6b;">❌ ত্রুটি!</strong> ভুল কোড। আপনার বুকলেটের ডাইরেক্টরি থেকে সঠিক কোড খুঁজুন।';
+                    output.classList.add('show');
+                }
+                
+                loadingContainer.classList.remove('show');
+                decryptBtn.disabled = false;
+                document.getElementById('decryptInput').value = '';
+            }, 5000);
+        }
+
+        // Allow Enter key
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && document.getElementById('decryptInput') === document.activeElement) {
+                decryptLead();
+            }
+        });
+    </script>
+
+</body>
+</html>
